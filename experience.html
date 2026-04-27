@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience | Kushaan Bhat</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body class="dark-theme">
+    <!-- include:header.html -->
+
+    <main class="container py-20">
+        <h1 class="section-heading font-mono">Professional Journey</h1>
+        
+        <div class="timeline flex-col gap-12 mt-12">
+            <!-- Entry 1 -->
+            <div class="timeline-item flex-row gap-8">
+                <div class="timeline-marker flex-col items-center">
+                    <div class="dot active"></div>
+                    <div class="line"></div>
+                </div>
+                <div class="timeline-content flex-col gap-4 bg-surface p-8 rounded-lg flex-1">
+                    <div class="flex-row justify-between items-start">
+                        <div>
+                            <h2 class="role-title text-xl font-bold">Electronics Engineer</h2>
+                            <h3 class="org-name text-accent">Senergy Intellution Pvt. Ltd.</h3>
+                        </div>
+                        <span class="date-badge font-mono">2026 – Present</span>
+                    </div>
+                    <ul class="resp-list flex-col gap-2 text-muted">
+                        <li>Designing and optimizing embedded firmware for industrial IoT gateways.</li>
+                        <li>Implementing low-latency communication protocols on ARM Cortex-M based microcontrollers.</li>
+                        <li>Collaborating with hardware teams for PCB bring-up and debugging.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Entry 2 -->
+            <div class="timeline-item flex-row gap-8">
+                <div class="timeline-marker flex-col items-center">
+                    <div class="dot"></div>
+                </div>
+                <div class="timeline-content flex-col gap-4 bg-surface p-8 rounded-lg flex-1">
+                    <div class="flex-row justify-between items-start">
+                        <div>
+                            <h2 class="role-title text-xl font-bold">RISC-V Developer Intern</h2>
+                            <h3 class="org-name text-accent">VLSI System Design</h3>
+                        </div>
+                        <span class="date-badge font-mono">2024</span>
+                    </div>
+                    <ul class="resp-list flex-col gap-2 text-muted">
+                        <li>Developed a functional model of a Single Cycle RISC-V processor using Verilog.</li>
+                        <li>Implemented core instructions (R-type, I-type) and verified against standard test benches.</li>
+                        <li>Integrated peripheral interfaces using AXI-Lite protocols.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- include:footer.html -->
+</body>
+</html>

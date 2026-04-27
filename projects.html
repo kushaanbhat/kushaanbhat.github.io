@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Kushaan Bhat</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+    <script src="script.js" defer=""></script>
+</head>
+<body class="dark-theme">
+    <!-- include:header.html -->
+
+    <main class="container py-20">
+        <div class="flex-col gap-4 mb-12">
+            <h1 class="section-heading font-mono">PROJECTS</h1>
+            <p class="text-muted max-w-md">Featured work in RTL design, FPGA acceleration, and embedded systems architecture.</p>
+        </div>
+        
+        <!-- Filter Bar -->
+        <div class="filter-bar flex-row justify-center gap-4 mb-12 flex-wrap">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="fpga">FPGA</button>
+            <button class="filter-btn" data-filter="rtl">RTL</button>
+            <button class="filter-btn" data-filter="embedded">Embedded</button>
+            <button class="filter-btn" data-filter="ml">Machine Learning</button>
+        </div>
+
+        <div class="projects-grid"><!-- Project 1 -->
+            <a href="project-detail.html" class="project-card" data-category="fpga ml rtl">
+                <div class="project-header flex-row justify-between items-center">
+                    <span class="project-type font-mono text-xs text-accent">Accelerator</span>
+                    <span class="icon-github text-muted"></span>
+                </div>
+                <h2 class="project-title">Hardware Accelerator for Object Detection</h2>
+                <p class="project-desc">Custom RTL implementation for YOLO-based inference acceleration on FPGA using a line-buffer-based convolution engine.</p>
+                <div class="project-tech">
+                    <span class="tech-tag tag-verilog">Verilog</span>
+                    <span class="tech-tag tag-fpga">Vivado</span>
+                    <span class="tech-tag">AXI4</span>
+                </div>
+            </a>
+
+            <!-- Project 2 -->
+            <a href="#" class="project-card" data-category="rtl embedded">
+                <div class="project-header flex-row justify-between items-center">
+                    <span class="project-type font-mono text-xs text-accent">Processor</span>
+                </div>
+                <h2 class="project-title">RISC-V Processor (RV32I)</h2>
+                <p class="project-desc">A 32-bit RV32I ISA compliant processor core designed from scratch with single-cycle execution and ALU optimization.</p>
+                <div class="project-tech">
+                    <span class="tech-tag tag-rtl">SystemVerilog</span>
+                    <span class="tech-tag">RV32I</span>
+                </div>
+            </a>
+
+            <!-- Project 3 -->
+            <a href="#" class="project-card" data-category="rtl fpga">
+                <div class="project-header flex-row justify-between items-center">
+                    <span class="project-type font-mono text-xs text-accent">Memory</span>
+                </div>
+                <h2 class="project-title">SDRAM Controller</h2>
+                <p class="project-desc">High-efficiency memory controller handling refresh cycles, page-mode access, and burst read/write operations.</p>
+                <div class="project-tech">
+                    <span class="tech-tag tag-verilog">Verilog</span>
+                    <span class="tech-tag tag-fpga">FSM</span>
+                </div>
+            </a>
+            
+            <!-- Project 4 -->
+            <a href="#" class="project-card" data-category="embedded fpga">
+                <div class="project-header flex-row justify-between items-center">
+                    <span class="project-type font-mono text-xs text-accent">DSP</span>
+                </div>
+                <h2 class="project-title">FIR Filter (4-tap pipelined)</h2>
+                <p class="project-desc">Pipelined DSP core designed for high-throughput digital signal filtering in real-time communication systems.</p>
+                <div class="project-tech">
+                    <span class="tech-tag tag-fpga">DSP</span>
+                    <span class="tech-tag">Pipelining</span>
+                </div>
+            </a></div>
+    </main>
+
+    <!-- include:footer.html -->
+
+</body></html>

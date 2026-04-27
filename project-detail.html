@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Detection Accelerator | Kushaan Bhat</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body class="dark-theme">
+    <!-- include:header.html -->
+
+    <main class="container py-20">
+        <div class="detail-layout flex-row lg:flex-row gap-8 items-start w-full">
+            
+            <!-- LEFT COLUMN (Primary Content) -->
+            <div class="detail-left flex-col flex-0-65 gap-8">
+                
+                <section class="detail-card order-mobile-1 bg-surface p-8 rounded-lg">
+                    <h2 class="detail-sec-title font-mono text-accent mb-4">01. About Project</h2>
+                    <p class="text-secondary leading-relaxed">
+                        This project involves the design of a hardware accelerator for real-time object detection using a quantized YOLO architecture. The goal was to offload compute-intensive convolution operations from the main CPU to a custom FPGA fabric.
+                    </p>
+                </section>
+
+                <section class="detail-card order-mobile-2 bg-surface p-8 rounded-lg">
+                    <h2 class="detail-sec-title font-mono text-accent mb-4">02. Technical Description</h2>
+                    <div class="flex-col gap-4">
+                        <p class="text-secondary">
+                            The architecture utilizes a line-buffer-based convolution engine to minimize memory bandwidth requirements. I implemented a custom AXI Master interface to pull image data directly from SDRAM.
+                        </p>
+                        <ul class="tech-features flex-col gap-2 list-accent ml-4">
+                            <li>Supported Layer: 3x3 Convolution, Max Pooling</li>
+                            <li>Data Width: 8-bit Integer (Quantized)</li>
+                            <li>Clock Frequency: 150 MHz on Zynq-7000</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="detail-card order-mobile-6 bg-surface p-8 rounded-lg">
+                    <div class="flex-row justify-between items-center mb-4">
+                        <h2 class="detail-sec-title font-mono text-indigo">03. RTL Code Snippet</h2>
+                        <span class="text-xs font-mono text-muted">conv_engine.v</span>
+                    </div>
+                    <div class="code-block-container">
+                        <pre class="font-mono text-sm horizontal-scroll"><code>
+module conv_engine #(
+    parameter DATA_WIDTH = 8,
+    parameter KER_SIZE   = 3
+)(
+    input  wire                   clk,
+    input  wire                   rst_n,
+    input  wire [DATA_WIDTH-1:0]  pixel_in,
+    input  wire                   valid_in,
+    output reg  [23:0]            feature_out,
+    output reg                    valid_out
+);
+    // Line buffer and MAC logic here
+    always @(posedge clk) begin
+        if (!rst_n) begin
+            // Reset logic
+        end else if (valid_in) begin
+            // Pipelined MAC operations
+        end
+    end
+endmodule
+                        </code></pre>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN (Secondary Content) -->
+            <div class="detail-right flex-col flex-0-35 gap-8">
+                
+                <section class="detail-card order-mobile-3 bg-surface p-6 rounded-lg">
+                    <h3 class="text-xs uppercase text-muted mb-4 tracking-widest">Architecture Diagram</h3>
+                    <div class="image-placeholder flex-center bg-darker rounded">
+                        <div class="diag-rect">BLOCK DIAGRAM</div>
+                    </div>
+                </section>
+
+                <section class="detail-card order-mobile-4 bg-surface p-6 rounded-lg">
+                    <h3 class="text-xs uppercase text-muted mb-4 tracking-widest">Timing Analysis</h3>
+                    <div class="image-placeholder flex-center bg-darker rounded">
+                        <div class="diag-wave">WAVEFORM VIEW</div>
+                    </div>
+                </section>
+
+                <section class="detail-card order-mobile-5 bg-surface p-6 rounded-lg">
+                    <h3 class="text-xs uppercase text-muted mb-4 tracking-widest">Validation Results</h3>
+                    <div class="results-box font-mono text-sm bg-darker p-4 rounded text-green">
+                        <div>> Resource Utilization:</div>
+                        <div>  LUTs: 14,200 (26%)</div>
+                        <div>  DSPs: 42 (18%)</div>
+                        <div>  BRAM: 12 (10%)</div>
+                        <div>> Power Est: 1.2W</div>
+                    </div>
+                </section>
+
+                <section class="order-mobile-7 mt-4">
+                    <a href="https://github.com" class="btn btn-primary w-full flex-center gap-2">
+                        View GitHub Repository
+                    </a>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- include:footer.html -->
+</body>
+</html>
